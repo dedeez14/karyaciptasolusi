@@ -69,7 +69,7 @@ export class DocumentPrintService {
     const columns: PrintableDocument['columns'] = def.priced
       ? [
           { key: 'no', label: '#', width: 0.4, align: 'center' },
-          { key: 'item', label: 'Description', width: 4 },
+          { key: 'item', label: 'Description', width: 4, justify: true },
           { key: 'qty', label: 'Qty', width: 0.9, align: 'right' },
           { key: 'uom', label: 'Unit', width: 0.8 },
           { key: 'price', label: 'Unit Price', width: 1.5, align: 'right' },
@@ -80,7 +80,7 @@ export class DocumentPrintService {
       : [
           { key: 'no', label: '#', width: 0.4, align: 'center' },
           { key: 'code', label: 'Code', width: 1.3 },
-          { key: 'item', label: 'Description', width: 4 },
+          { key: 'item', label: 'Description', width: 4, justify: true },
           { key: 'qty', label: 'Qty', width: 1, align: 'right' },
           { key: 'uom', label: 'Unit', width: 0.8 },
         ];

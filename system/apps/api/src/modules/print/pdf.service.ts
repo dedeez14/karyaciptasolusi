@@ -13,6 +13,8 @@ export interface PrintColumn {
   key: string;
   label: string;
   align?: 'left' | 'right' | 'center';
+  /** justify body cells (both edges flush); labels/short single lines stay as-is */
+  justify?: boolean;
   /** relative width weight (default 1) */
   width?: number;
 }
@@ -354,7 +356,7 @@ export class PdfService {
       y = this.ensure(doc, y + 10, Math.min(h, 120));
       const start = y;
       doc.font('Helvetica-Bold').fontSize(6.8).fillColor(accent).text(label.toUpperCase(), L + 12, y, { width: W - 14, characterSpacing: 0.7 });
-      doc.font('Helvetica').fontSize(8.3).fillColor(body).text(text, L + 12, doc.y + 3, { width: W - 14 });
+      doc.font('Helvetica').fontSize(8.3).fillColor(body).text(text, L + 12, doc.y + 3, { width: W - 14, align: 'justify', lineGap: 1 });
       y = doc.y;
       doc.rect(L, start - 1, 2.2, Math.max(12, y - start + 1)).fill(soft);
     }
@@ -532,7 +534,7 @@ export class PdfService {
       }
       let x = L;
       cols.forEach((c, i) => {
-        doc.fillColor(i === 0 || bold ? s.ink : s.body).text(r[c.key] ?? '', x + pad, y + pad, { width: widths[i] - pad * 2, align: c.align ?? 'left' });
+        doc.fillColor(i === 0 || bold ? s.ink : s.body).text(r[c.key] ?? '', x + pad, y + pad, { width: widths[i] - pad * 2, align: !bold && c.justify ? 'justify' : (c.align ?? 'left') });
         x += widths[i];
       });
       y += h;
